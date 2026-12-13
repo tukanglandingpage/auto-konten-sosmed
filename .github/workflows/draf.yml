@@ -20,16 +20,21 @@ jobs:
         with:
           node-version: 22
 
+      - name: Pasang dependensi
+        run: npm install --ignore-scripts --no-audit --no-fund
+
       - name: Buat dan kirim draf
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node src/draf.js
 
-      - name: Simpan riwayat topik
+      - name: Simpan riwayat
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add riwayat.json
-          git diff --cached --quiet || (git commit -m "Perbarui riwayat topik" && git push)
+          git diff --cached --quiet || (git commit -m "Perbarui riwayat" && git push)
